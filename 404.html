@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Site Under Maintenance</title>
+  <meta name="description" content="We'll be back soon — maintenance page." />
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#071428;
+      --accent:#60a5fa;
+      --muted:#94a3b8;
+      --card: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.07), transparent), linear-gradient(180deg,var(--bg1), var(--bg2)); color:#e6eef8}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .card{width:100%;max-width:980px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:36px;box-shadow:0 8px 30px rgba(2,6,23,0.6);display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .left h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 8px 0}
+    .left p{color:var(--muted);margin:0 0 18px 0;line-height:1.5}
+    .logo{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .logo .mark{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent), #7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#05203a}
+    .meta{display:flex;gap:10px;flex-wrap:wrap}
+    .meta .pill{background:var(--card);padding:8px 12px;border-radius:999px;color:var(--muted);font-size:13px}
+    .illustr{width:100%;height:220px;background:linear-gradient(90deg, rgba(96,165,250,0.06), rgba(124,58,237,0.04));border-radius:12px;display:flex;align-items:center;justify-content:center}
+
+    .right{padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px}
+    .countdown{display:flex;gap:10px;justify-content:space-between;margin-bottom:18px}
+    .counter{flex:1;background:var(--glass);padding:12px;border-radius:10px;text-align:center}
+    .counter .num{font-size:20px;font-weight:700}
+    .counter .lab{font-size:12px;color:var(--muted);margin-top:6px}
+    .progress-wrap{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden;margin-bottom:14px}
+    .progress{height:100%;width:0%;background:linear-gradient(90deg,var(--accent), #7c3aed);transition:width 600ms cubic-bezier(.2,.9,.2,1)}
+    .contact{display:flex;flex-direction:column;gap:8px}
+    .input, .btn{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .btn{cursor:pointer;background:linear-gradient(90deg,var(--accent), #7c3aed);border:none;color:#062037;font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    @media (max-width:880px){.card{grid-template-columns:1fr;}.illustr{height:180px}}
+    .gear{width:110px;height:110px;border-radius:50%;display:inline-grid;place-items:center;background:conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,0.03), transparent);position:relative}
+    .gear::after{content:'';width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:block}
+    .spin{animation:spin 8s linear infinite}
+    .spin2{animation:spin 12s linear reverse infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main">
+      <div class="left">
+        <div class="logo">
+          <div class="mark">M</div>
+          <div>
+            <div style="font-weight:700;font-size:16px">Acme Corp</div>
+            <div class="muted" style="font-size:13px">Scheduled Maintenance</div>
+          </div>
+        </div>
+        <h1>We'll be back shortly</h1>
+        <p>We are doing some improvements and routine maintenance to make the site faster and more reliable. We'll be back online soon — thanks for your patience.</p>
+        <div class="meta" aria-hidden>
+          <div class="pill">Estimated downtime: ~2 days</div>
+          <div class="pill">Status: Maintenance</div>
+          <div class="pill">Support: <a href="mailto:support@example.com" style="color:inherit;text-decoration:underline">support@example.com</a></div>
+        </div>
+        <div style="margin-top:18px" class="illustr" aria-hidden>
+          <div style="display:flex;gap:18px;align-items:center">
+            <div class="gear spin"></div>
+            <div class="gear spin2"></div>
+          </div>
+        </div>
+        <footer>
+          Need immediate help? Reply to <a href="mailto:support@example.com" style="color:inherit;text-decoration:underline">support@example.com</a> or follow our status page.
+        </footer>
+      </div>
+      <div class="right" aria-label="Maintenance details">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong>Time until site returns</strong>
+          <span class="muted" id="tz">Local time</span>
+        </div>
+        <div class="countdown" id="countdown">
+          <div class="counter"><div class="num" id="days">0</div><div class="lab">Days</div></div>
+          <div class="counter"><div class="num" id="hours">0</div><div class="lab">Hours</div></div>
+          <div class="counter"><div class="num" id="mins">0</div><div class="lab">Minutes</div></div>
+          <div class="counter"><div class="num" id="secs">0</div><div class="lab">Seconds</div></div>
+        </div>
+        <div class="progress-wrap" aria-hidden>
+          <div class="progress" id="progress"></div>
+        </div>
+        <div class="contact">
+          <label class="muted">Get notified when we're back</label>
+          <form id="notifyForm" action="#" onsubmit="return subscribe(event)">
+            <input class="input" type="email" id="email" placeholder="your@email.com" required />
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" type="submit">Notify me</button>
+              <a class="btn" href="mailto:support@example.com" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Contact Support</a>
+            </div>
+          </form>
+        </div>
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">Or check our status page: <a href="#" style="color:inherit;text-decoration:underline">status.example.com</a></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Target date: 2 days from now
+    const target = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      document.getElementById('tz').textContent = tz + ' — ' + target.toLocaleString();
+    } catch (e) {
+      document.getElementById('tz').textContent = target.toLocaleString();
+    }
+    const start = new Date();
+    function update() {
+      const t = target - new Date();
+      if (t <= 0) {
+        document.getElementById('days').textContent = '0';
+        document.getElementById('hours').textContent = '0';
+        document.getElementById('mins').textContent = '0';
+        document.getElementById('secs').textContent = '0';
+        document.getElementById('progress').style.width = '100%';
+        clearInterval(loop);
+        return;
+      }
+      const secs = Math.floor((t / 1000) % 60);
+      const mins = Math.floor((t / 1000 / 60) % 60);
+      const hours = Math.floor((t / (1000 * 60 * 60)) % 24);
+      const days = Math.floor(t / (1000 * 60 * 60 * 24));
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+      const total = target - start;
+      const done = Date.now() - start;
+      const pct = Math.min(100, Math.max(0, (done / total) * 100));
+      document.getElementById('progress').style.width = pct + '%';
+    }
+    update();
+    const loop = setInterval(update, 1000);
+    function subscribe(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const mail = `mailto:support@example.com?subject=Notify%20me%20when%20site%20is%20up&body=Please%20notify%20this%20address:%20${encodeURIComponent(email)}`;
+      window.location.href = mail;
+      return false;
+    }
+  </script>
+</body>
+</html>
